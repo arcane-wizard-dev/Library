@@ -1,3 +1,9 @@
+**v1.59 (2026-11-28)**
+- Added: The account-wide debug history lets you copy version information and the last 250 messages per addon
+- Changed: The game version in addon settings now includes the WoW client build number
+- Updated: deDE, enUS, ruRU, zhCN localizations
+- Raised the revision of Arcane Wizard: Library to 9
+
 **v1.58 (2026-11-25)**
 - Added: The in-game help window lists chat commands and can show addon-specific questions and answers for the current game version
 - Added: Insets support a thin gray outline and a plain black background
