@@ -12,6 +12,7 @@
 	<Script file="static\TextWindow.lua" />
 	<Script file="static\Changelog.lua" />
 	<Script file="static\SlashHelp.lua" />
+	<Script file="static\DebugHistory.lua" />
 
 	<Script file="static\Settings.lua" />
 	<Include file="static\SettingsPanel.xml" />

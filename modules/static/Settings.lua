@@ -1,9 +1,10 @@
 local _, LIB = ...
 
-local Errors = LIB.Internal.Errors
-
+-- Localization
 local L = LIB.Localization
 
+-- Module imports
+local Errors = LIB.Internal.Errors
 local SettingsConfig = LIB.UIConfig.Settings
 
 local CreateKeybindingEntryInitializer = _G["CreateKeybindingEntryInitializer"] ---@type fun(bindingIndex: number, search?: boolean): table
@@ -174,6 +175,10 @@ function CanvasMixin:ResetToDefaults()
 		setting:SetValueToDefault()
 	end
 end
+
+--------------------------------
+--- Local Settings Functions ---
+--------------------------------
 
 local function RegisterSetting(category, settingKey, variableName, variableTable, varType, name, default)
 	local canvas = canvasByCategory[category]
@@ -780,12 +785,16 @@ function ArcaneWizardLibrary.Settings:AddAboutSection(layout, addonName, changel
 	)
 
 	local config = GetAboutConfig(addonName)
+	local strings = LIB.SlashHelpLocalization and LIB.SlashHelpLocalization[addonName] or L
+	local library = ArcaneWizardLibrary
 
 	layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(L["settings.about"]))
 
 	self:AddInfoText(layout, {
-		leftText  = L["settings.about.game-version"],
-		rightText = FormatAboutValue(ArcaneWizardLibrary.GAME_VERSION, ArcaneWizardLibrary.GAME_FLAVOR),
+		leftText  = strings["settings.about.game-version"],
+		rightText = strings["settings.about.game-version.value"]:format(
+			library.GAME_VERSION, library.GAME_BUILD, library.GAME_FLAVOR
+		),
 		height    = "compact"
 	})
 
@@ -840,7 +849,6 @@ function ArcaneWizardLibrary.Settings:AddAboutSection(layout, addonName, changel
 	end
 
 	if openHelp then
-		local strings = LIB.SlashHelpLocalization and LIB.SlashHelpLocalization[addonName] or L
 		self:AddButton(layout, {
 			name       = strings["settings.help.name"],
 			buttonText = strings["help.button"],

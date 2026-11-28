@@ -1,9 +1,14 @@
 local _, LIB = ...
 
+-- Module imports
 local Errors = LIB.Internal.Errors
 
 local ChangelogConfig = LIB.UIConfig.Changelog
 local ContentPadding = LIB.UIConfig.TextWindow.contentPadding
+
+--------------
+--- Frames ---
+--------------
 
 local changelogWindows = {}
 

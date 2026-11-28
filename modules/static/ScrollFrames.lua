@@ -1,5 +1,6 @@
 local _, LIB = ...
 
+-- Module imports
 local Errors = LIB.Internal.Errors
 
 local ScrollFrameConfig = LIB.UIConfig.ScrollFrame

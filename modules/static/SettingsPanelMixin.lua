@@ -1,7 +1,14 @@
 local _, LIB = ...
 
-local SettingsConfig = LIB.UIConfig.Settings
+-- Localization
 local L = LIB.Localization
+
+-- Module imports
+local SettingsConfig = LIB.UIConfig.Settings
+
+-----------------------
+--- Local Functions ---
+-----------------------
 
 local function GetHelpSection(titleKey, textKey)
 	return NORMAL_FONT_COLOR:WrapTextInColorCode(L[titleKey]) .. "\n" .. L[textKey]
@@ -14,6 +21,10 @@ local function GetProfileHelpText()
 		GetHelpSection("settings.profiles.delete-character-profiles.name", "settings.profiles.help.delete")
 	}, "\n\n")
 end
+
+-----------------------
+--- Frame Functions ---
+-----------------------
 
 ArcaneWizardLibrary_ProfileInfoButtonMixin = {}
 

@@ -9,6 +9,10 @@ local L = LIB.Localization
 -- Module imports
 local TextWindowConfig = LIB.UIConfig.TextWindow
 
+-----------------------
+--- Local Functions ---
+-----------------------
+
 local function PositionScrollBar(area)
 	local pixel = PixelUtil.GetPixelToUIUnitFactor() / area:GetEffectiveScale()
 	local barInsets = LIB.UIConfig.ScrollFrame.barInsets
@@ -22,6 +26,10 @@ local function PositionScrollBar(area)
 	local arrowLeftInset = barRight + (bar:GetWidth() + arrowWidth) / 2
 	area.scrollFrame:SetPoint("BOTTOMRIGHT", -arrowLeftInset - insets.left, insets.bottom)
 end
+
+--------------------------
+--- Internal Functions ---
+--------------------------
 
 --- Creates the shared help and changelog frame with its scrollable reading area.
 function LIB.Internal.CreateTextWindow(addonName, title, closeLabel)

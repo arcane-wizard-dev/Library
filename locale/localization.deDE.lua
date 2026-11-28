@@ -13,10 +13,19 @@ L["chat.slash.unknown"] = "Unbekannter Befehl. %s öffnet die Hilfe."
 
 L["dialog.link.text"] = "Um den Link zu kopieren, drücke STRG + C."
 
+-- Debug History
+
+L["debug.history.name"] = "Debugverlauf"
+L["debug.history.button"] = "Debugverlauf anzeigen"
+L["debug.history.tooltip"] = "Öffnet die letzten %d gespeicherten Debugmeldungen dieses Addons. Text lässt sich im Fenster markieren und kopieren."
+L["debug.history.title"] = "%s – Debugverlauf"
+L["debug.history.header"] = "%s %s\nArcane Wizard: Library %s (Revision %d)\nWorld of Warcraft %s"
+L["debug.history.empty"] = "Bisher wurden keine Debugmeldungen aufgezeichnet."
+
 -- Help
 
 L["help.button"] = "Hilfe"
-L["settings.help.name"] = "Weitere Informationen"
+L["settings.help.name"] = "Bedienung des Addons"
 L["help.title"] = "%s – Hilfe"
 L["help.intro"] = "Hier stehen Hinweise zur Bedienung von %s und kurze Erklärungen zu den verfügbaren Chatbefehlen. Ein Klick auf eine Überschrift klappt den Abschnitt auf oder zu."
 L["help.commands"] = "Chatbefehle"
@@ -62,6 +71,7 @@ L["settings.profiles.delete-character-profiles.confirm"] = "Alle Charakterprofil
 
 L["settings.about"] = "Über das Addon"
 L["settings.about.game-version"] = "Spielversion"
+L["settings.about.game-version.value"] = "%s Build %s (%s)"
 L["settings.about.addon-version"] = "Addonversion"
 L["settings.about.lib-version"] = "Bibliotheksversion"
 L["settings.about.author"] = "Autor"

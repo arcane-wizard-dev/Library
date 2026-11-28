@@ -1,5 +1,6 @@
 local _, LIB = ...
 
+-- Module imports
 local Errors = LIB.Internal.Errors
 
 local InputConfig = LIB.UIConfig.Control.input

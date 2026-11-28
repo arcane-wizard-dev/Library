@@ -1,11 +1,17 @@
 local _, LIB = ...
 
+-- Module imports
 local Errors = LIB.Internal.Errors
 
 local ControlConfig = LIB.UIConfig.Control
 local ButtonConfig = ControlConfig.button
 local SelectionConfig = ControlConfig.selection
 local InfoTooltipConfig = ControlConfig.infoTooltip
+
+--------------
+--- Frames ---
+--------------
+
 local infoTooltip
 
 -----------------------

@@ -1,5 +1,6 @@
 local _, LIB = ...
 
+-- Current module
 local AddonLauncher = LIB.Internal.AddonLauncher
 
 -----------------------

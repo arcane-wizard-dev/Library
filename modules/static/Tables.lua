@@ -1,6 +1,9 @@
 local _, LIB = ...
 
+-- Library
 local AWL = ArcaneWizardLibrary
+
+-- Module imports
 local Errors = LIB.Internal.Errors
 local TableConfig = LIB.UIConfig.Table
 

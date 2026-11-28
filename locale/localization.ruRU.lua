@@ -13,10 +13,19 @@ L["chat.slash.unknown"] = "Неизвестная команда. Введите
 
 L["dialog.link.text"] = "Чтобы скопировать ссылку, нажмите CTRL + C."
 
+-- Debug History
+
+L["debug.history.name"] = "Журнал отладки"
+L["debug.history.button"] = "Показать журнал"
+L["debug.history.tooltip"] = "Открывает последние %d отладочных сообщений этого аддона. Текст в окне можно выделить и скопировать."
+L["debug.history.title"] = "%s – Журнал отладки"
+L["debug.history.header"] = "%s %s\nArcane Wizard: Library %s (ревизия %d)\nWorld of Warcraft %s"
+L["debug.history.empty"] = "Отладочных сообщений пока нет."
+
 -- Help
 
 L["help.button"] = "Справка"
-L["settings.help.name"] = "Дополнительная информация"
+L["settings.help.name"] = "Использование аддона"
 L["help.title"] = "%s – Справка"
 L["help.intro"] = "Здесь собраны подсказки по использованию аддона %s и описания доступных команд чата. Щелчок по заголовку разворачивает или сворачивает раздел."
 L["help.commands"] = "Команды чата"
@@ -62,6 +71,7 @@ L["settings.profiles.delete-character-profiles.confirm"] = "Все профил�
 
 L["settings.about"] = "Об аддоне"
 L["settings.about.game-version"] = "Версия игры"
+L["settings.about.game-version.value"] = "%s сборка %s (%s)"
 L["settings.about.addon-version"] = "Версия аддона"
 L["settings.about.lib-version"] = "Версия библиотеки"
 L["settings.about.author"] = "Автор"

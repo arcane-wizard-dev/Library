@@ -20,6 +20,5 @@ LIB.UIConfig.TextWindow = {
 	bottomPadding = 5,
 	indent = 12,
 	lineSpacing = 2,
-	groupSpacing = 8,
-	commandFont = "Interface\\AddOns\\ArcaneWizardLibrary\\assets\\fonts\\dejavu-sans-mono.ttf"
+	groupSpacing = 8
 }

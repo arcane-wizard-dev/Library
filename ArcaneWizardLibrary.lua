@@ -1,5 +1,6 @@
 local addonName, LIB = ...
 
+-- Library
 LIB.Internal = LIB.Internal or {}
 LIB.Internal.AddonLauncher = {}
 
@@ -15,13 +16,14 @@ AWL.Tables = {}
 AWL.Settings = {}
 AWL.Frames = {}
 
+-- Addon information
 AWL.ADDON_AUTHOR = C_AddOns.GetAddOnMetadata(addonName, "Author")
 AWL.ADDON_VERSION = C_AddOns.GetAddOnMetadata(addonName, "Version")
 AWL.ADDON_BUILD_DATE = C_AddOns.GetAddOnMetadata(addonName, "X-BuildDate")
 AWL.ADDON_REVISION = tonumber(C_AddOns.GetAddOnMetadata(addonName, "X-Revision")) or 0
 
-local gameVersion = GetBuildInfo()
-AWL.GAME_VERSION = gameVersion
+-- Game information
+AWL.GAME_VERSION, AWL.GAME_BUILD = GetBuildInfo()
 
 AWL.GAME_TYPE_CLASSIC = (WOW_PROJECT_ID == WOW_PROJECT_CLASSIC)
 AWL.GAME_TYPE_TBC = (WOW_PROJECT_ID == WOW_PROJECT_BURNING_CRUSADE_CLASSIC)

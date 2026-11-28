@@ -21,10 +21,19 @@ L["chat.slash.unknown"] = "Unknown command. Type %s to open help."
 
 L["dialog.link.text"] = "To copy the link, press CTRL + C."
 
+-- Debug History
+
+L["debug.history.name"] = "Debug History"
+L["debug.history.button"] = "Show Debug History"
+L["debug.history.tooltip"] = "Opens the last %d debug messages saved for this addon. Select text in the window to copy it."
+L["debug.history.title"] = "%s – Debug History"
+L["debug.history.header"] = "%s %s\nArcane Wizard: Library %s (revision %d)\nWorld of Warcraft %s"
+L["debug.history.empty"] = "No debug messages recorded yet."
+
 -- Help
 
 L["help.button"] = "Help"
-L["settings.help.name"] = "More Information"
+L["settings.help.name"] = "Using the Addon"
 L["help.title"] = "%s – Help"
 L["help.intro"] = "This window explains how to use %s and what each chat command does. Clicking a heading expands or collapses that section."
 L["help.commands"] = "Chat Commands"
@@ -70,6 +79,7 @@ L["settings.profiles.delete-character-profiles.confirm"] = "All character profil
 
 L["settings.about"] = "About"
 L["settings.about.game-version"] = "Game Version"
+L["settings.about.game-version.value"] = "%s Build %s (%s)"
 L["settings.about.addon-version"] = "Addon Version"
 L["settings.about.lib-version"] = "Library Version"
 L["settings.about.author"] = "Author"

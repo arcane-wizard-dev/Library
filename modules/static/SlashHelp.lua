@@ -4,7 +4,15 @@ local _, LIB = ...
 local HelpConfig = LIB.UIConfig.TextWindow
 local ContentPadding = HelpConfig.contentPadding
 
+--------------
+--- Frames ---
+--------------
+
 local HelpFrames = {}
+
+-----------------------
+--- Local Functions ---
+-----------------------
 
 local function AddSection(area, title)
 	local header = CreateFrame("Frame", nil, area.content, "ArcaneWizardLibrary_SettingsExpandTemplate")
@@ -19,17 +27,12 @@ local function AddSection(area, title)
 	return {header = header, body = body, lines = {}}
 end
 
-local function AddLine(section, value, style, gap)
-	local text = section.body:CreateFontString(nil, "OVERLAY", style == "text" and "GameFontHighlight" or "GameFontNormal")
+local function AddLine(section, value, fontTemplate, gap)
+	local text = section.body:CreateFontString(nil, "OVERLAY", fontTemplate)
 	text:SetJustifyH("LEFT")
 	text:SetJustifyV("TOP")
 	text:SetWordWrap(true)
 	text:SetSpacing(HelpConfig.lineSpacing)
-
-	if style == "command" then
-		local _, size = text:GetFont()
-		text:SetFont(HelpConfig.commandFont, size)
-	end
 
 	text:SetText(value)
 	section.lines[#section.lines + 1] = {text = text, gap = gap}
@@ -56,8 +59,8 @@ local function CreateHelpWindow(addonName, aliases, extraCommands, questions)
 				sections[1] = faq
 			end
 
-			AddLine(faq, entry.question, "question", #faq.lines == 0 and 0 or HelpConfig.groupSpacing)
-			AddLine(faq, entry.answer, "text", HelpConfig.lineSpacing)
+			AddLine(faq, entry.question, "GameFontNormal", #faq.lines == 0 and 0 or HelpConfig.groupSpacing)
+			AddLine(faq, entry.answer, "GameFontHighlight", HelpConfig.lineSpacing)
 		end
 	end
 
@@ -65,8 +68,8 @@ local function CreateHelpWindow(addonName, aliases, extraCommands, questions)
 	sections[#sections + 1] = commands
 
 	local function AddCommand(usage, description)
-		AddLine(commands, usage, "command", #commands.lines == 0 and 0 or HelpConfig.groupSpacing)
-		AddLine(commands, description, "text", HelpConfig.lineSpacing)
+		AddLine(commands, usage, "GameFontNormal", #commands.lines == 0 and 0 or HelpConfig.groupSpacing)
+		AddLine(commands, description, "GameFontHighlight", HelpConfig.lineSpacing)
 	end
 
 	AddCommand(aliases[1], strings["help.settings"])
@@ -137,6 +140,10 @@ local function CreateHelpWindow(addonName, aliases, extraCommands, questions)
 
 	return frame
 end
+
+------------------------
+--- Public Functions ---
+------------------------
 
 --- Shows slash commands and any questions available on the current game client.
 --- @param addonName string The addon whose help window to open.

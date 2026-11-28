@@ -1,6 +1,9 @@
 local _, LIB = ...
 
+-- Localization
 local L = LIB.Localization
+
+-- Module imports
 local DialogConfig = LIB.UIConfig.Frame.dialog
 
 ----------------------------

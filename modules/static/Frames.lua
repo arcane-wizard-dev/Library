@@ -1,15 +1,23 @@
 local _, LIB = ...
 
+-- Module imports
 local Errors = LIB.Internal.Errors
 
 local FrameConfig = LIB.UIConfig.Frame
 local classicTabs = ArcaneWizardLibrary.GAME_TYPE_CLASSIC or ArcaneWizardLibrary.GAME_TYPE_TBC or ArcaneWizardLibrary.GAME_TYPE_MISTS
 local TabConfig = classicTabs and FrameConfig.tabs.classic or FrameConfig.tabs.standard
 local tabSpacing = ArcaneWizardLibrary.GAME_TYPE_CLASSIC and TabConfig.eraSpacing or TabConfig.spacing
-local WindowFrames = setmetatable({}, {__mode = "k"})
-local PopupFrames = setmetatable({}, {__mode = "k"})
+
+-- Variables
 local specialFrameCounter = 0
 local tabButtonCounter = 0
+
+--------------
+--- Frames ---
+--------------
+
+local WindowFrames = setmetatable({}, {__mode = "k"})
+local PopupFrames = setmetatable({}, {__mode = "k"})
 
 -----------------------
 --- Local Functions ---

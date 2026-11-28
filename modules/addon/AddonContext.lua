@@ -1,16 +1,91 @@
 local _, LIB = ...
 
-local Errors = LIB.Internal.Errors
+-- Localization
 local L = LIB.Localization
 local slashHelpLocalization = LIB.SlashHelpLocalization
 
+-- Current module
 local AddonContextMixin = {}
 
+-- Module imports
+local Errors = LIB.Internal.Errors
 local AddonLauncher = LIB.Internal.AddonLauncher
 local profileDefaults = ArcaneWizardLibrary.PROFILE_DEFAULTS
+local debugHistoryLimit = LIB.CommonData.debugHistoryLimit
 
+-- Variables
 local addonContexts = {}
 local addonOptions = {}
+local debugClockOffsetMs = nil
+
+-----------------------
+--- Local Functions ---
+-----------------------
+
+local function SampleDebugClock()
+	local seconds = time()
+	local ticksMs = math.floor(GetTimePreciseSec() * 1000)
+	local minimumOffsetMs = seconds * 1000 - ticksMs
+
+	if not debugClockOffsetMs or debugClockOffsetMs < minimumOffsetMs
+		or debugClockOffsetMs >= minimumOffsetMs + 1000 then
+		debugClockOffsetMs = minimumOffsetMs
+	end
+
+	return seconds, debugClockOffsetMs - minimumOffsetMs
+end
+
+local function GetDebugTimestamp()
+	local firstSample = debugClockOffsetMs == nil
+	local seconds, milliseconds = SampleDebugClock()
+
+	if firstSample then
+		C_Timer.NewTicker(0.01, function(ticker)
+			if SampleDebugClock() ~= seconds then
+				ticker:Cancel()
+			end
+		end, 110)
+	end
+
+	return date("[%Y-%m-%d %H:%M:%S", seconds) .. (".%03d] "):format(milliseconds)
+end
+
+local function GetDebugHistory(addonName)
+	if type(ArcaneWizardLibrary_DebugHistory) ~= "table" then return end
+
+	local history = ArcaneWizardLibrary_DebugHistory[addonName]
+
+	if type(history) == "table" and type(history.last) == "number" and history.last >= 1
+		and history.last <= debugHistoryLimit and history.last % 1 == 0 then
+		return history
+	end
+end
+
+local function RecordDebugMessage(addonName, message)
+	if issecretvalue and issecretvalue(message) then return end
+
+	local history = GetDebugHistory(addonName)
+
+	if not history then
+		if type(ArcaneWizardLibrary_DebugHistory) ~= "table" then
+			ArcaneWizardLibrary_DebugHistory = {}
+		end
+
+		history = {last = 0}
+		ArcaneWizardLibrary_DebugHistory[addonName] = history
+	end
+
+	local slot = history.last % debugHistoryLimit + 1
+	local line = GetDebugTimestamp() .. message
+
+	if history[slot] and not history[debugHistoryLimit] then
+		table.insert(history, slot, line)
+	else
+		history[slot] = line
+	end
+
+	history.last = slot
+end
 
 local function GetOptions(context)
 	local options = addonOptions[context]
@@ -55,6 +130,31 @@ local function CreateAddonContext(addonName)
 	return context
 end
 
+--------------------------
+--- Internal Functions ---
+--------------------------
+
+function LIB.Internal.GetDebugHistoryText(addonName)
+	local history = GetDebugHistory(addonName)
+
+	if not history then
+		return ""
+	end
+
+	local lines = {}
+
+	for offset = 0, debugHistoryLimit - 1 do
+		local slot = (history.last - 1 - offset) % debugHistoryLimit + 1
+		local line = history[slot]
+
+		if type(line) == "string" then
+			lines[#lines + 1] = line
+		end
+	end
+
+	return table.concat(lines, "\n")
+end
+
 -------------------------
 --- Addon Context API ---
 -------------------------
@@ -68,7 +168,7 @@ function AddonContextMixin:GetMediaPath(fileName)
 	return self.mediaPath .. (fileName or "")
 end
 
---- Prints a debug message with the addon name and optional format values.
+--- Prints a debug message and retains it in the addon's bounded history.
 ---
 --- @param msg any The message or format string to print.
 --- @param ... any Optional format values; non-string, non-number values are converted to text.
@@ -90,8 +190,9 @@ function AddonContextMixin:PrintDebug(msg, ...)
 	end
 
 	local prefix = ORANGE_FONT_COLOR:WrapTextInColorCode(self.name .. " (Debug): ")
-
-	DEFAULT_CHAT_FRAME:AddMessage(prefix .. tostring(msg))
+	local message = tostring(msg)
+	DEFAULT_CHAT_FRAME:AddMessage(prefix .. message)
+	RecordDebugMessage(self.name, message)
 end
 
 --- Prints the available slash commands or a hint to use the help command.

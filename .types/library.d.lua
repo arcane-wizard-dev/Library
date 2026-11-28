@@ -8,6 +8,15 @@ WOW_PROJECT_MISTS_CLASSIC = nil
 ---@type integer?
 WOW_PROJECT_CAMELOT = nil
 
+-- SavedVariables
+
+---@class ArcaneWizardLibraryDebugHistory
+---@field last integer
+---@field [integer] string
+
+---@type table<string, ArcaneWizardLibraryDebugHistory>?
+ArcaneWizardLibrary_DebugHistory = nil
+
 -- AddonContext
 
 ---@class ArcaneWizardLibraryAddon
@@ -18,7 +27,7 @@ WOW_PROJECT_CAMELOT = nil
 ---@field mainCategoryId number|nil
 ---@field initializationAborted boolean|nil
 ---@field GetMediaPath fun(self: ArcaneWizardLibraryAddon, fileName: string|nil): string Returns the addon media path or a media file path below it.
----@field PrintDebug fun(self: ArcaneWizardLibraryAddon, msg: any, ...: any) Prints a debug message with the addon name and optional format values.
+---@field PrintDebug fun(self: ArcaneWizardLibraryAddon, msg: any, ...: any) Prints a debug message and retains it in the addon's bounded history.
 ---@field PrintSlashHelp fun(self: ArcaneWizardLibraryAddon, alias: string, subcommands?: string[]) Prints the supported slash commands or a hint to use help.
 ---@field SetMainCategoryId fun(self: ArcaneWizardLibraryAddon, categoryId: number) Stores the Blizzard settings category ID for this addon.
 ---@field OpenCategory fun(self: ArcaneWizardLibraryAddon): boolean Opens the stored Blizzard settings category when not blocked by combat lockdown.

@@ -1,9 +1,12 @@
 local _, LIB = ...
 
+-- Current module
 LIB.Internal = LIB.Internal or {}
 LIB.Internal.Errors = {}
 
 local Errors = LIB.Internal.Errors
+
+-- Variables
 local owners = setmetatable({}, {__mode = "k"})
 
 -----------------------

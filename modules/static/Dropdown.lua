@@ -1,5 +1,6 @@
 local _, LIB = ...
 
+-- Module imports
 local Errors = LIB.Internal.Errors
 
 local DropdownConfig = LIB.UIConfig.Control.dropdown
