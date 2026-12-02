@@ -1,3 +1,7 @@
+**v1.60 (2026-12-02)**
+- Changed: The addon no longer loads in Talebound
+- Removed: TOC version for patch 12.1.5 [retail]
+
 **v1.59 (2026-11-28)**
 - Added: The account-wide debug history lets you copy version information and the last 250 messages per addon
 - Changed: The game version in addon settings now includes the WoW client build number
