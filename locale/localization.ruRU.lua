@@ -17,6 +17,7 @@ L["dialog.link.text"] = "Чтобы скопировать ссылку, наж�
 
 L["debug.history.name"] = "Журнал отладки"
 L["debug.history.button"] = "Показать журнал"
+L["debug.history.select-all"] = "Выделить всё"
 L["debug.history.tooltip"] = "Открывает последние %d отладочных сообщений этого аддона. Текст в окне можно выделить и скопировать."
 L["debug.history.title"] = "%s – Журнал отладки"
 L["debug.history.header"] = "%s %s\nArcane Wizard: Library %s (ревизия %d)\nWorld of Warcraft %s"

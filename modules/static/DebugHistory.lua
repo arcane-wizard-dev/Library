@@ -4,7 +4,8 @@ local _, LIB = ...
 local AWL = ArcaneWizardLibrary
 
 -- Module imports
-local ContentPadding = LIB.UIConfig.TextWindow.contentPadding
+local TextWindowConfig = LIB.UIConfig.TextWindow
+local ContentPadding = TextWindowConfig.contentPadding
 
 -----------------------
 --- Local Functions ---
@@ -29,6 +30,17 @@ local function CreateHistoryViewer(addonName, strings)
 	textBox:SetFontObject(GameFontHighlight)
 	textBox:SetPoint("TOPLEFT", area.content, "TOPLEFT", ContentPadding.x, -ContentPadding.y)
 	textBox:SetPoint("TOPRIGHT", area.content, "TOPRIGHT", -ContentPadding.x, -ContentPadding.y)
+
+	local selectAllButton = AWL.Controls:CreateButton({
+		parent = window,
+		width = TextWindowConfig.selectAllButtonWidth,
+		label = strings["debug.history.select-all"],
+		onClick = function()
+			textBox:SetFocus()
+			textBox:HighlightText()
+		end
+	})
+	selectAllButton:SetPoint("TOPLEFT", area, "BOTTOMLEFT", 0, -TextWindowConfig.buttonInset)
 
 	local snapshot = ""
 	textBox:SetScript("OnSizeChanged", function(_, _, height)

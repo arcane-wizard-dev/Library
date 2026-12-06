@@ -10,6 +10,7 @@ LIB.SlashHelpLocalization = {
 		["chat.slash.unknown"] = "未知命令。输入 %s 打开帮助。",
 		["debug.history.name"] = "调试日志",
 		["debug.history.button"] = "查看调试日志",
+		["debug.history.select-all"] = "全选",
 		["debug.history.tooltip"] = "显示此插件保存的最近 %d 条调试消息。可在窗口中选择并复制文本。",
 		["debug.history.title"] = "%s – 调试日志",
 		["debug.history.header"] = "%s %s\nArcane Wizard: Library %s（修订版 %d）\n魔兽世界 %s",

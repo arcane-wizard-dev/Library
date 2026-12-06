@@ -17,6 +17,7 @@ L["dialog.link.text"] = "Um den Link zu kopieren, drücke STRG + C."
 
 L["debug.history.name"] = "Debugverlauf"
 L["debug.history.button"] = "Debugverlauf anzeigen"
+L["debug.history.select-all"] = "Alles markieren"
 L["debug.history.tooltip"] = "Öffnet die letzten %d gespeicherten Debugmeldungen dieses Addons. Text lässt sich im Fenster markieren und kopieren."
 L["debug.history.title"] = "%s – Debugverlauf"
 L["debug.history.header"] = "%s %s\nArcane Wizard: Library %s (Revision %d)\nWorld of Warcraft %s"

@@ -14,6 +14,7 @@ LIB.UIConfig.TextWindow = {
 	insets = {left = 13, right = 9, top = 35, bottom = 37},
 	buttonInset = 5,
 	closeButtonWidth = 100,
+	selectAllButtonWidth = 140,
 	listOpacity = 0.75,
 	scrollBarShiftLeft = 2,
 	introSpacing = 16,
