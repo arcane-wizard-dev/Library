@@ -1,3 +1,7 @@
+**v1.61 (2026-12-07)**
+- Added: A Select All button in the debug history selects version information and all displayed messages for copying
+- Updated: deDE, enUS, ruRU, zhCN localizations
+
 **v1.60 (2026-12-02)**
 - Changed: The addon no longer loads in Talebound
 - Removed: TOC version for patch 12.1.5 [retail]
