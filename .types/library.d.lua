@@ -47,6 +47,7 @@ ArcaneWizardLibrary_DebugHistory = nil
 ---@field description string Localized description shown in the help window.
 
 ---@class ArcaneWizardLibraryHelpQuestion
+---@field id? string Stable across locales and display order, e.g. AUR-001. Reuse retired IDs or fill gaps only on request.
 ---@field question string Localized question.
 ---@field answer string Localized answer.
 ---@field available? boolean Whether to show this question on the current client. Defaults to true.

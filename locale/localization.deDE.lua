@@ -29,11 +29,25 @@ L["help.button"] = "Hilfe"
 L["settings.help.name"] = "Bedienung des Addons"
 L["help.title"] = "%s – Hilfe"
 L["help.intro"] = "Hier stehen Hinweise zur Bedienung von %s und kurze Erklärungen zu den verfügbaren Chatbefehlen. Ein Klick auf eine Überschrift klappt den Abschnitt auf oder zu."
+L["help.search.placeholder"] = "Hilfe durchsuchen"
+L["help.search.empty"] = "Keine passenden Einträge gefunden."
 L["help.commands"] = "Chatbefehle"
 L["help.faq"] = "Häufige Fragen"
 L["help.settings"] = "Öffnet die Addon-Einstellungen."
 L["help.changelog"] = "Öffnet das Changelog."
 L["help.open"] = "Öffnet das Hilfefenster."
+
+L["help.profiles.mode.question"] = "Was ist der Unterschied zwischen Accountprofil und Charakterprofil?"
+L["help.profiles.switch.question"] = "Gehen beim Profilwechsel Einstellungen verloren?"
+L["help.profiles.switch.answer"] = "Nein. Beide Profile behalten ihre Einstellungen. Der Wechsel gilt nur für den aktuellen Charakter."
+L["help.profiles.delete.question"] = "Was passiert beim Löschen der Charakterprofile?"
+L["help.profiles.delete.answer"] = "Alle Charakterprofile dieses Addons werden gelöscht. Danach verwenden alle Charaktere wieder das Accountprofil. Dessen Einstellungen bleiben erhalten."
+
+L["help.troubleshooting"] = "Fehlersuche"
+L["help.troubleshooting.level.question"] = "Was ist der Unterschied zwischen den Debugstufen „Einfach“ und „Erweitert“?"
+L["help.troubleshooting.level.answer"] = "„Einfach“ zeigt wichtige Meldungen zu den Abläufen des Addons. „Erweitert“ zeigt zusätzlich technische Details, die bei der Fehlersuche helfen."
+L["help.troubleshooting.copy.question"] = "Wie lassen sich Debugmeldungen für einen Fehlerbericht kopieren?"
+L["help.troubleshooting.copy.answer"] = "In den Addon-Einstellungen öffnet „%s“ die letzten %d gespeicherten Meldungen dieses Addons. Mit „%s“ und Strg+C lässt sich der gesamte Verlauf samt Versionsangaben kopieren."
 
 -- Changelog
 

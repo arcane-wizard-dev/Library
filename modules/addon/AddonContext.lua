@@ -94,6 +94,14 @@ local function GetOptions(context)
 	return options
 end
 
+local function EnsureOptionsTable(parent, key, defaults)
+	if type(parent[key]) == "table" then return false end
+
+	parent[key] = defaults and ArcaneWizardLibrary.Utils:CopyTable(defaults) or {}
+
+	return true
+end
+
 local function SyncOptions(target, defaults, reservedKey)
 	for key in pairs(target) do
 		if key ~= reservedKey and defaults[key] == nil then
@@ -221,6 +229,7 @@ function AddonContextMixin:PrintSlashHelp(alias, subcommands)
 end
 
 --- Initializes GUID-based options after SavedVariables have loaded.
+--- Recreates missing or invalid profile tables from independent copies of the defaults.
 --- On addon version changes, fills defaults and removes obsolete keys from global settings and all profiles.
 --- cleanedOptions reports whether existing option tables were synchronized.
 ---
@@ -237,37 +246,20 @@ function AddonContextMixin:InitializeOptions(config)
 		return nil
 	end
 
-	local createdProfile = false
-	local createdProfileKey = false
 	local cleanedOptions = false
 	local defaults = config.defaults
 	local globalDefaults = config.globalDefaults or {}
+
+	EnsureOptionsTable(_G, config.databaseName)
 	local database = _G[config.databaseName]
-
-	if not database then
-		database = {}
-		_G[config.databaseName] = database
-	end
-
-	local createdAccount = not database.account
-	local createdGlobal = not database.global
+	local createdAccount = EnsureOptionsTable(database, "account", defaults)
+	local createdGlobal = EnsureOptionsTable(database, "global", globalDefaults)
 	local versionChanged = self.version and (createdGlobal or database.global.version ~= self.version)
 
-	if createdAccount then
-		database.account = Utils:CopyTable(defaults)
-	end
-
-	if createdGlobal then
-		database.global = Utils:CopyTable(globalDefaults)
-	end
-
-	database.profiles = database.profiles or {}
-	database.profileKeys = database.profileKeys or {}
-
-	if not database.profiles[characterGUID] then
-		database.profiles[characterGUID] = Utils:CopyTable(defaults)
-		createdProfile = true
-	end
+	EnsureOptionsTable(database, "profiles")
+	EnsureOptionsTable(database, "profileKeys")
+	local createdProfile = EnsureOptionsTable(database.profiles, characterGUID, defaults)
+	local createdProfileKey = EnsureOptionsTable(database.profileKeys, characterGUID, profileDefaults)
 
 	if versionChanged then
 		if not createdGlobal then
@@ -281,18 +273,21 @@ function AddonContextMixin:InitializeOptions(config)
 		end
 
 		for guid, profile in pairs(database.profiles) do
-			if guid ~= characterGUID or not createdProfile then
+			if EnsureOptionsTable(database.profiles, guid, defaults) then
+				cleanedOptions = true
+			elseif guid ~= characterGUID or not createdProfile then
 				SyncOptions(profile, defaults)
 				cleanedOptions = true
 			end
 		end
 	end
 
-	if not database.profileKeys[characterGUID] then
-		database.profileKeys[characterGUID] = Utils:CopyTable(profileDefaults)
-		createdProfileKey = true
-	else
-		Utils:MergeMissingTableEntries(database.profileKeys[characterGUID], profileDefaults)
+	local profileKey = database.profileKeys[characterGUID]
+
+	for key, default in pairs(profileDefaults) do
+		if type(profileKey[key]) ~= type(default) then
+			profileKey[key] = default
+		end
 	end
 
 	addonOptions[self] = {
@@ -301,7 +296,7 @@ function AddonContextMixin:InitializeOptions(config)
 		onOpenSettings = config.onOpenSettings
 	}
 
-	local useAccountProfile = database.profileKeys[characterGUID]["use-account"]
+	local useAccountProfile = profileKey["use-account"]
 
 	if self.version then
 		database.global.version = self.version

@@ -37,11 +37,25 @@ L["help.button"] = "Help"
 L["settings.help.name"] = "Using the Addon"
 L["help.title"] = "%s – Help"
 L["help.intro"] = "This window explains how to use %s and what each chat command does. Clicking a heading expands or collapses that section."
+L["help.search.placeholder"] = "Search help"
+L["help.search.empty"] = "No matching entries found."
 L["help.commands"] = "Chat Commands"
 L["help.faq"] = "Frequently Asked Questions"
 L["help.settings"] = "Opens the addon settings."
 L["help.changelog"] = "Opens the changelog."
 L["help.open"] = "Opens this help window."
+
+L["help.profiles.mode.question"] = "What is the difference between an account profile and a character profile?"
+L["help.profiles.switch.question"] = "Does switching profiles reset any settings?"
+L["help.profiles.switch.answer"] = "No. Both profiles keep their settings. Switching profiles affects only the current character."
+L["help.profiles.delete.question"] = "What happens when character profiles are deleted?"
+L["help.profiles.delete.answer"] = "All character profiles for this addon are deleted. All characters then use the account profile again. Its settings stay the same."
+
+L["help.troubleshooting"] = "Troubleshooting"
+L["help.troubleshooting.level.question"] = "What is the difference between the Basic and Advanced debug levels?"
+L["help.troubleshooting.level.answer"] = "Basic shows important messages about what the addon is doing. Advanced also shows technical details that can help diagnose problems."
+L["help.troubleshooting.copy.question"] = "How can debug messages be copied for a bug report?"
+L["help.troubleshooting.copy.answer"] = "In the addon settings, %s opens the last %d messages saved for this addon. Clicking %s and pressing Ctrl+C copies the entire history, including version information."
 
 -- Changelog
 
