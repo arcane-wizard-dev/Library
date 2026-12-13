@@ -1,3 +1,9 @@
+**v1.62 (2026-12-13)**
+- Added: The in-game help window now includes separate sections for profiles and troubleshooting
+- Added: A search field in the help window filters questions, answers, and chat commands as you type
+- Updated: deDE, enUS, ruRU, zhCN localizations
+- Fixed: A damaged character profile could prevent the addon from loading for other characters after an update
+
 **v1.61 (2026-12-07)**
 - Added: A Select All button in the debug history selects version information and all displayed messages for copying
 - Updated: deDE, enUS, ruRU, zhCN localizations
