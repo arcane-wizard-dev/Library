@@ -1,3 +1,7 @@
+**v1.63 (2026-12-14)**
+- Added: Checkboxes and sliders that read and change game settings independently of addon profiles
+- Raised the revision of Arcane Wizard: Library to 10
+
 **v1.62 (2026-12-13)**
 - Added: The in-game help window now includes separate sections for profiles and troubleshooting
 - Added: A search field in the help window filters questions, answers, and chat commands as you type
