@@ -180,17 +180,164 @@ end
 --- Local Settings Functions ---
 --------------------------------
 
-local function RegisterSetting(category, settingKey, variableName, variableTable, varType, name, default)
+local function GetCanvas(category)
 	local canvas = canvasByCategory[category]
 	assert(
 		canvas,
 		Errors:Format(nil, "Settings", "The category must be created with ArcaneWizardLibrary.Settings:CreateCategory.")
 	)
 
+	return canvas
+end
+
+local function RegisterSetting(category, settingKey, variableName, variableTable, varType, name, default)
+	local canvas = GetCanvas(category)
 	local setting = Settings.RegisterAddOnSetting(category, settingKey, variableName, variableTable, varType, name, default)
 	canvas:TrackSetting(setting)
 
 	return setting
+end
+
+---------------------
+--- Game Settings ---
+---------------------
+
+local cvarBindings = {}
+local CVarFrame = nil
+
+local function CanChangeCVar(cvar)
+	local value, _, _, _, locked, secure, readOnly = C_CVar.GetCVarInfo(cvar)
+
+	return value ~= nil and not locked and not secure and not readOnly
+end
+
+local function WatchCVar(cvar, refresh)
+	if not CVarFrame then
+		CVarFrame = CreateFrame("Frame")
+		CVarFrame:RegisterEvent("CVAR_UPDATE")
+		CVarFrame:SetScript("OnEvent", function(_, _, name)
+			local bindings = cvarBindings[name:lower()]
+
+			if not bindings then return end
+
+			for _, update in ipairs(bindings) do
+				update()
+			end
+		end)
+	end
+
+	local key = cvar:lower()
+	cvarBindings[key] = cvarBindings[key] or {}
+	local bindings = cvarBindings[key]
+	bindings[#bindings + 1] = refresh
+end
+
+local function RegisterCVarProxy(category, config, variableType)
+	local cvar = config.cvar
+	local isBoolean = variableType == Settings.VarType.Boolean
+	local setting = nil ---@type ArcaneWizardLibraryCVarSetting?
+	local refreshing = false
+
+	local function Read()
+		if isBoolean then
+			return C_CVar.GetCVarBool(cvar)
+		end
+
+		return tonumber(C_CVar.GetCVar(cvar))
+	end
+
+	local function Refresh()
+		if not setting or refreshing or setting:IsLocked() then return end
+
+		-- Der Regler kann beim Anzeigen auf seine Schrittweite runden.
+		refreshing = true
+		setting:NotifyUpdate()
+		refreshing = false
+	end
+
+	local function Write(value)
+		if refreshing or value == Read() then return end
+		if config.fixedRange and (value < config.minValue or value > config.maxValue) then
+			C_Timer.After(0, Refresh)
+			return
+		end
+
+		local text = tostring(value)
+
+		if isBoolean then
+			text = value and "1" or "0"
+		elseif config.valueFormat then
+			text = string.format(config.valueFormat, value)
+		end
+
+		local success = CanChangeCVar(cvar) and C_CVar.SetCVar(cvar, text)
+
+		if not success and config.onError then
+			config.onError(config.name)
+		end
+
+		if not success or Read() ~= value then
+			-- Blizzard zeigt zunächst den angeforderten Wert an.
+			C_Timer.After(0, Refresh)
+		end
+	end
+
+	-- Kein Standardwert und keine Aufnahme in den Profil-Reset des Canvas.
+	setting = Settings.RegisterProxySetting(category, config.settingKey, variableType, config.name, nil, Read, Write)
+	WatchCVar(cvar, Refresh)
+
+	if isBoolean then
+		local canvas = canvasByCategory[category]
+		Settings.SetOnValueChangedCallback(setting:GetVariable(), canvas.Refresh, canvas)
+	end
+
+	return setting
+end
+
+local function CreateCVarSliderOptions(config, setting)
+	local minimum, maximum = config.minValue, config.maxValue
+	local formatter = config.formatter
+
+	if not config.fixedRange then
+		local current = setting:GetValue()
+		minimum = math.min(minimum, current)
+		maximum = math.max(maximum, current)
+	elseif formatter then
+		-- Auch am Regleranschlag den tatsächlichen Spielwert anzeigen.
+		formatter = function() return config.formatter(setting:GetValue()) end
+	end
+
+	local options = Settings.CreateSliderOptions(minimum, maximum, config.step or 1)
+
+	if formatter then
+		options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, formatter)
+	end
+
+	return options
+end
+
+-- Blizzards kombinierte Zeile wertet die Änderungsbedingungen selbst nicht aus.
+local function UpdateCVarCombo(frame)
+	local initializer = frame:GetElementData()
+	local config = initializer and initializer.cvarCombo
+
+	if not config then return end
+
+	local enabled = frame:IsEnabled() and initializer:EvaluateModifyPredicates()
+	local checkboxEnabled = enabled and CanChangeCVar(config.checkbox.cvar)
+	local sliderEnabled = enabled and frame.Checkbox:GetChecked() and CanChangeCVar(config.slider.cvar)
+	frame.Checkbox:SetEnabled(checkboxEnabled)
+	frame.SliderWithSteppers:SetEnabled(sliderEnabled)
+	frame:DisplayEnabled(checkboxEnabled or sliderEnabled)
+end
+
+local function InitCVarCombo(_, frame)
+	if not frame.awlCVarHooked then
+		hooksecurefunc(frame, "EvaluateState", UpdateCVarCombo)
+		frame.awlCVarHooked = true
+	end
+
+	UpdateCVarCombo(frame)
 end
 
 local function ApplySettingConfig(setting, config)
@@ -563,6 +710,77 @@ function ArcaneWizardLibrary.Settings:AddCheckboxSliderCombo(category, layout, c
 	layout:AddInitializer(initializer)
 
 	return initializer, settingCheckbox, settingSlider
+end
+
+--- Binds a checkbox to a game CVar without storing a profile value or resetting it with the addon.
+--- @param category table Category from CreateCategory.
+--- @param config table settingKey, cvar, name, tooltip, optional onError(name) and visibility settings.
+--- @return table? initializer Nil if the CVar is unavailable.
+--- @return table? setting
+function ArcaneWizardLibrary.Settings:AddCVarCheckbox(category, config)
+	local canvas = GetCanvas(category)
+
+	if C_CVar.GetCVar(config.cvar) == nil then return end
+
+	local setting = RegisterCVarProxy(category, config, Settings.VarType.Boolean)
+	local initializer = Settings.CreateCheckboxInitializer(setting, nil, config.tooltip)
+	initializer:AddModifyPredicate(function() return CanChangeCVar(config.cvar) end)
+	ApplyInitializerConfig(initializer, config)
+	canvas.layout:AddInitializer(initializer)
+
+	return initializer, setting
+end
+
+--- Binds a slider to a numeric game CVar. The formatter only affects its label.
+--- Set fixedRange to keep the input limits even when the game value lies outside them.
+--- @param category table Category from CreateCategory.
+--- @param config table settingKey, cvar, name, tooltip, minValue, maxValue, optional step, formatter, valueFormat, onError(name) and visibility settings.
+--- @return table? initializer Nil if the CVar is unavailable or not numeric.
+--- @return table? setting
+function ArcaneWizardLibrary.Settings:AddCVarSlider(category, config)
+	local canvas = GetCanvas(category)
+
+	if not tonumber(C_CVar.GetCVar(config.cvar)) then return end
+
+	local setting = RegisterCVarProxy(category, config, Settings.VarType.Number)
+	local options = CreateCVarSliderOptions(config, setting)
+	local initializer = Settings.CreateSliderInitializer(setting, options, config.tooltip)
+	if config.fixedRange then
+		initializer.reinitializeOnValueChanged = true
+	end
+	initializer:AddModifyPredicate(function() return CanChangeCVar(config.cvar) end)
+	ApplyInitializerConfig(initializer, config)
+	canvas.layout:AddInitializer(initializer)
+
+	return initializer, setting
+end
+
+--- Binds two independent CVars in one row. The checkbox enables the slider.
+--- @param category table Category from CreateCategory.
+--- @param config table checkbox and slider use the respective CVar configs. Visibility and parent conditions apply to the row.
+--- @return table? initializer Nil if either CVar is unavailable or the slider value is not numeric.
+--- @return table? checkboxSetting
+--- @return table? sliderSetting
+function ArcaneWizardLibrary.Settings:AddCVarCheckboxSliderCombo(category, config)
+	local canvas = GetCanvas(category)
+	local checkbox = config.checkbox
+	local slider = config.slider
+
+	if C_CVar.GetCVar(checkbox.cvar) == nil or not tonumber(C_CVar.GetCVar(slider.cvar)) then return end
+
+	local checkboxSetting = RegisterCVarProxy(category, checkbox, Settings.VarType.Boolean)
+	local sliderSetting = RegisterCVarProxy(category, slider, Settings.VarType.Number)
+	local options = CreateCVarSliderOptions(slider, sliderSetting)
+	local initializer = CreateSettingsCheckboxSliderInitializer(
+		checkboxSetting, checkbox.name, checkbox.tooltip, sliderSetting, options, slider.name, slider.tooltip
+	)
+	initializer.GetSetting = function() return checkboxSetting end
+	initializer.cvarCombo = config
+	ApplyInitializerConfig(initializer, config)
+	hooksecurefunc(initializer, "InitFrame", InitCVarCombo)
+	canvas.layout:AddInitializer(initializer)
+
+	return initializer, checkboxSetting, sliderSetting
 end
 
 --- Registers a dropdown in the settings category, optionally with multiple selections.

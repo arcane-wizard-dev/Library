@@ -40,6 +40,14 @@ ArcaneWizardLibrary_DebugHistory = nil
 ---@field RegisterMinimapButton fun(self: ArcaneWizardLibraryAddon, config: table): table Registers a LibDataBroker minimap button for this addon.
 ---@field CreateCompartmentHandlers fun(self: ArcaneWizardLibraryAddon, config: table): table Creates AddonCompartment handler functions for this addon.
 
+-- Settings
+
+---@class ArcaneWizardLibraryCVarSetting
+---@field GetVariable fun(self: ArcaneWizardLibraryCVarSetting): string
+---@field GetValue fun(self: ArcaneWizardLibraryCVarSetting): boolean|number
+---@field IsLocked fun(self: ArcaneWizardLibraryCVarSetting): boolean?
+---@field NotifyUpdate fun(self: ArcaneWizardLibraryCVarSetting)
+
 -- Slash Commands
 
 ---@class ArcaneWizardLibrarySlashCommand
