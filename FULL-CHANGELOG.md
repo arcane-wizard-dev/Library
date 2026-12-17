@@ -1,3 +1,6 @@
+**v1.64 (2026-12-17)**
+- Added: TOC version for patch 12.2.0 [retail]
+
 **v1.63 (2026-12-14)**
 - Added: Checkboxes and sliders that read and change game settings independently of addon profiles
 - Raised the revision of Arcane Wizard: Library to 10
