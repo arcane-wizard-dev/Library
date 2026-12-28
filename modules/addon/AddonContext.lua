@@ -22,6 +22,11 @@ local debugClockOffsetMs = nil
 --- Local Functions ---
 -----------------------
 
+local function PrintChatMessage(addonName, message)
+	local prefix = NORMAL_FONT_COLOR:WrapTextInColorCode(addonName .. ": ")
+	DEFAULT_CHAT_FRAME:AddMessage(prefix .. message)
+end
+
 local function SampleDebugClock()
 	local seconds = time()
 	local ticksMs = math.floor(GetTimePreciseSec() * 1000)
@@ -142,6 +147,18 @@ end
 --- Internal Functions ---
 --------------------------
 
+function LIB.Internal.GetVersionInfo(addonName, strings, addonLabel)
+	local AWL = ArcaneWizardLibrary
+	local gameVersion = strings["settings.about.game-version.value"]:format(
+		AWL.GAME_VERSION, AWL.GAME_BUILD, AWL.GAME_FLAVOR
+	)
+
+	return strings["debug.history.header"]:format(
+		addonLabel or addonName, C_AddOns.GetAddOnMetadata(addonName, "Version") or "?",
+		AWL.ADDON_VERSION or "?", AWL.ADDON_REVISION, gameVersion
+	)
+end
+
 function LIB.Internal.GetDebugHistoryText(addonName)
 	local history = GetDebugHistory(addonName)
 
@@ -224,8 +241,22 @@ function AddonContextMixin:PrintSlashHelp(alias, subcommands)
 		message = strings["chat.slash.unknown"]:format(help)
 	end
 
-	local prefix = NORMAL_FONT_COLOR:WrapTextInColorCode(self.name .. ": ")
-	DEFAULT_CHAT_FRAME:AddMessage(prefix .. message)
+	PrintChatMessage(self.name, message)
+end
+
+--- Prints the addon, library and game versions in chat.
+function AddonContextMixin:PrintVersion()
+	local strings = slashHelpLocalization and slashHelpLocalization[self.name] or L
+	local info = LIB.Internal.GetVersionInfo(self.name, strings, strings["settings.about.addon-version"])
+	PrintChatMessage(self.name, (info:gsub("\n", " - ")))
+end
+
+--- Prints the active profile without changing the character's settings.
+function AddonContextMixin:PrintActiveProfile()
+	local strings = slashHelpLocalization and slashHelpLocalization[self.name] or L
+	local mode = self:IsAccountProfile() and strings["settings.profiles.mode.account"]
+		or strings["settings.profiles.mode.character"]
+	PrintChatMessage(self.name, strings["settings.profiles.profile-mode"] .. ": " .. mode)
 end
 
 --- Initializes GUID-based options after SavedVariables have loaded.

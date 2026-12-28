@@ -29,6 +29,8 @@ ArcaneWizardLibrary_DebugHistory = nil
 ---@field GetMediaPath fun(self: ArcaneWizardLibraryAddon, fileName: string|nil): string Returns the addon media path or a media file path below it.
 ---@field PrintDebug fun(self: ArcaneWizardLibraryAddon, msg: any, ...: any) Prints a debug message and retains it in the addon's bounded history.
 ---@field PrintSlashHelp fun(self: ArcaneWizardLibraryAddon, alias: string, subcommands?: string[]) Prints the supported slash commands or a hint to use help.
+---@field PrintVersion fun(self: ArcaneWizardLibraryAddon) Prints the addon, library and game versions in chat.
+---@field PrintActiveProfile fun(self: ArcaneWizardLibraryAddon) Prints the current profile type in chat.
 ---@field SetMainCategoryId fun(self: ArcaneWizardLibraryAddon, categoryId: number) Stores the Blizzard settings category ID for this addon.
 ---@field OpenCategory fun(self: ArcaneWizardLibraryAddon): boolean Opens the stored Blizzard settings category when not blocked by combat lockdown.
 ---@field InitializeOptions fun(self: ArcaneWizardLibraryAddon, config: table): table|nil Initializes and binds this addon's GUID-based option profiles.
@@ -52,7 +54,7 @@ ArcaneWizardLibrary_DebugHistory = nil
 
 ---@class ArcaneWizardLibrarySlashCommand
 ---@field name string Subcommand entered after the alias.
----@field description string Localized description shown in the help window.
+---@field description? string Localized description. Omit for commands with a shared library description.
 
 ---@class ArcaneWizardLibraryHelpQuestion
 ---@field id? string Stable across locales and display order, e.g. AUR-001. Reuse retired IDs or fill gaps only on request.

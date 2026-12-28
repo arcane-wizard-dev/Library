@@ -7,19 +7,16 @@ local AWL = ArcaneWizardLibrary
 local TextWindowConfig = LIB.UIConfig.TextWindow
 local ContentPadding = TextWindowConfig.contentPadding
 
+-- Variables
+local historyViewers = {}
+
 -----------------------
 --- Local Functions ---
 -----------------------
 
 local function CreateHistoryViewer(addonName, strings)
 	local title = strings["debug.history.title"]:format(addonName)
-	local gameVersion = strings["settings.about.game-version.value"]:format(
-		AWL.GAME_VERSION, AWL.GAME_BUILD, AWL.GAME_FLAVOR
-	)
-	local header = strings["debug.history.header"]:format(
-		addonName, C_AddOns.GetAddOnMetadata(addonName, "Version") or "?",
-		AWL.ADDON_VERSION or "?", AWL.ADDON_REVISION, gameVersion
-	)
+	local header = LIB.Internal.GetVersionInfo(addonName, strings)
 	local prefix = header .. "\n" .. string.rep("=", 32) .. "\n"
 	local window, area = LIB.Internal.CreateTextWindow(addonName, title, strings["window.close"])
 	local textBox = CreateFrame("EditBox", nil, area.content)
@@ -76,23 +73,32 @@ end
 --- Public Functions ---
 ------------------------
 
+--- Opens the saved debug history and refreshes its contents.
+--- @param addonName string The addon whose messages to display.
+function ArcaneWizardLibrary.Frames:OpenDebugHistory(addonName)
+	local showHistory = historyViewers[addonName]
+
+	if not showHistory then
+		local strings = LIB.SlashHelpLocalization and LIB.SlashHelpLocalization[addonName] or LIB.Localization
+		showHistory = CreateHistoryViewer(addonName, strings)
+		historyViewers[addonName] = showHistory
+	end
+
+	showHistory()
+end
+
 --- Adds a button that opens the addon's saved debug history, even when logging is disabled.
 --- @param layout table The settings layout.
 --- @param addonName string The addon whose messages to display.
 function ArcaneWizardLibrary.Settings:AddDebugHistoryButton(layout, addonName)
 	local strings = LIB.SlashHelpLocalization and LIB.SlashHelpLocalization[addonName] or LIB.Localization
-	local showHistory = nil
 
 	self:AddButton(layout, {
 		name       = strings["debug.history.name"],
 		buttonText = strings["debug.history.button"],
 		tooltip    = strings["debug.history.tooltip"]:format(LIB.CommonData.debugHistoryLimit),
 		onClick    = function()
-			if not showHistory then
-				showHistory = CreateHistoryViewer(addonName, strings)
-			end
-
-			showHistory()
+			AWL.Frames:OpenDebugHistory(addonName)
 		end
 	})
 end

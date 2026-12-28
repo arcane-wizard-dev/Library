@@ -111,7 +111,8 @@ local function CreateSections(area, strings, aliases, extraCommands, questions)
 	AddEntry(commands, aliases[1], strings["help.settings"])
 
 	for _, command in ipairs(extraCommands or {}) do
-		AddEntry(commands, aliases[1] .. " " .. command.name, command.description)
+		local description = command.description or strings["help." .. command.name]
+		AddEntry(commands, aliases[1] .. " " .. command.name, description)
 	end
 
 	AddEntry(commands, aliases[1] .. " changelog", strings["help.changelog"])

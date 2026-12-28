@@ -18,7 +18,7 @@ Arcane Wizard: Library provides reusable components that simplify addon developm
 
 #### Addon Context
 
-The library provides shared addon registration, access to settings, minimap and Addon Compartment integration, slash command help, and debug output.
+The library provides shared addon registration, access to settings, minimap and Addon Compartment integration, slash command help, and debug output. Addons can also display version information and the active profile in chat.
 
 #### Frames, Tables & Controls
 
@@ -26,7 +26,7 @@ Reusable windows, scrollable tables, tabs, and input controls match Blizzard's n
 
 #### Prebuilt Windows & Dialogs
 
-The library provides ready-to-use help and changelog windows, link popups, and confirmation dialogs.
+The library provides ready-to-use help, changelog, and debug history windows, link popups, and confirmation dialogs.
 
 #### Utilities
 
