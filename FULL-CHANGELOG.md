@@ -1,3 +1,8 @@
+**v1.66 (2026-12-29)**
+- Added: Shared support for the log, version, and profile chat commands
+- Updated: deDE, enUS, ruRU, zhCN localizations
+- Raised the revision of Arcane Wizard: Library to 11
+
 **v1.65 (2026-12-23)**
 - Added: TOC version for patch 1.60.2 [forever]
 
