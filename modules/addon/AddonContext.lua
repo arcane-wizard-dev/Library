@@ -147,6 +147,16 @@ end
 --- Internal Functions ---
 --------------------------
 
+function LIB.Internal.GetActiveProfileText(addon)
+	if not addonOptions[addon] or addon.initializationAborted then return end
+
+	local strings = slashHelpLocalization and slashHelpLocalization[addon.name] or L
+	local mode = addon:IsAccountProfile() and strings["settings.profiles.mode.account"]
+		or strings["settings.profiles.mode.character"]
+
+	return strings["settings.profiles.profile-mode"] .. ": " .. mode
+end
+
 function LIB.Internal.GetVersionInfo(addonName, strings, addonLabel)
 	local AWL = ArcaneWizardLibrary
 	local gameVersion = strings["settings.about.game-version.value"]:format(
@@ -253,10 +263,11 @@ end
 
 --- Prints the active profile without changing the character's settings.
 function AddonContextMixin:PrintActiveProfile()
-	local strings = slashHelpLocalization and slashHelpLocalization[self.name] or L
-	local mode = self:IsAccountProfile() and strings["settings.profiles.mode.account"]
-		or strings["settings.profiles.mode.character"]
-	PrintChatMessage(self.name, strings["settings.profiles.profile-mode"] .. ": " .. mode)
+	local profile = LIB.Internal.GetActiveProfileText(self)
+
+	if profile then
+		PrintChatMessage(self.name, profile)
+	end
 end
 
 --- Initializes GUID-based options after SavedVariables have loaded.
@@ -457,6 +468,33 @@ end
 --- @return table minimapButton The LibDBIcon instance.
 function AddonContextMixin:RegisterMinimapButton(config)
 	return AddonLauncher:RegisterMinimapButton(self, config)
+end
+
+--- Maps a visibility checkbox to the inverse hide flag used by LibDBIcon.
+---
+--- @param db table The active profile's minimap button settings.
+--- @param minimapButton table The LibDBIcon instance returned by RegisterMinimapButton.
+---
+--- @return table proxy The checkbox variable table for the hide key.
+function AddonContextMixin:CreateMinimapButtonProxy(db, minimapButton)
+	return setmetatable({}, {
+		__index = function(_, key)
+			if key == "hide" then
+				return not db.hide
+			end
+		end,
+		__newindex = function(_, key, visible)
+			if key ~= "hide" then return end
+
+			db.hide = not visible
+
+			if visible then
+				minimapButton:Show(self.name)
+			else
+				minimapButton:Hide(self.name)
+			end
+		end
+	})
 end
 
 --- Creates the addon's compartment handlers.

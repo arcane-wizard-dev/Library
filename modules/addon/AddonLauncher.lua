@@ -32,6 +32,12 @@ local function ShowTooltip(addon, config, tooltip)
 		GameTooltip_AddNormalLine(tooltip, tostring(metadata))
 	end
 
+	local profile = LIB.Internal.GetActiveProfileText(addon)
+
+	if profile then
+		GameTooltip_AddHighlightLine(tooltip, profile)
+	end
+
 	GameTooltip_AddBlankLineToTooltip(tooltip)
 	AddTooltipLines(tooltip, config.tooltip)
 end

@@ -40,6 +40,7 @@ ArcaneWizardLibrary_DebugHistory = nil
 ---@field ResetAllCharacterProfiles fun(self: ArcaneWizardLibraryAddon) Resets character profiles while preserving account settings.
 ---@field AbortInitialization fun(self: ArcaneWizardLibraryAddon, frame: Frame, reason?: string) Stops startup and reports the reason.
 ---@field RegisterMinimapButton fun(self: ArcaneWizardLibraryAddon, config: table): table Registers a LibDataBroker minimap button for this addon.
+---@field CreateMinimapButtonProxy fun(self: ArcaneWizardLibraryAddon, db: table, minimapButton: table): table Binds a visibility checkbox to the minimap button.
 ---@field CreateCompartmentHandlers fun(self: ArcaneWizardLibraryAddon, config: table): table Creates AddonCompartment handler functions for this addon.
 
 -- Settings
